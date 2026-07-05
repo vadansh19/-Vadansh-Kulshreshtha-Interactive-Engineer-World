@@ -6,7 +6,13 @@ Built with React, TypeScript, Three.js / React Three Fiber, Rapier physics, GSAP
 
 > Inspired by the spirit of [bruno-simon.com](https://bruno-simon.com/) — an original world with its own identity, not a copy.
 
----
+## 🌐 Live Demo
+
+🎮 **Play the Interactive Engineer World**
+
+**https://vadansh19.github.io/-Vadansh-Kulshreshtha-Interactive-Engineer-World/**
+
+➡️ [Launch the Experience](https://vadansh19.github.io/-Vadansh-Kulshreshtha-Interactive-Engineer-World/)
 
 ## ✨ Features
 
