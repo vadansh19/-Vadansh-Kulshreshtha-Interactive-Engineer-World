@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050914;
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The 3D canvas must sit behind the UI and not steal text selection. */
+canvas {
+  outline: none;
+  touch-action: none;
+}
+
+@layer components {
+  /* Frosted-glass surface used across the futuristic UI. */
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-md;
+    box-shadow:
+      0 8px 40px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-strong {
+    @apply border border-white/15 bg-ink-800/70 backdrop-blur-xl;
+    box-shadow:
+      0 20px 60px -15px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/10
+      bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition
+      hover:border-neon-cyan/60 hover:bg-white/10 hover:text-white
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-neon-cyan
+      active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-transparent bg-gradient-to-r from-neon-cyan to-neon-violet text-ink-900
+      hover:text-ink-900 hover:brightness-110;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5
+      px-3 py-1 text-xs font-medium text-slate-200;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-[1.6rem] items-center justify-center rounded-md border
+      border-white/20 bg-ink-700/80 px-1.5 py-0.5 font-mono text-xs text-slate-100 shadow-sm;
+  }
+}
+
+/* Thin, themed scrollbars for the info panels. */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.35);
+  border-radius: 999px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
